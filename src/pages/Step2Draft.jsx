@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { mockService } from '../api/mockService';
+import { gasService } from '../api/gasService';
 
 function Step2Draft({ selectedTopic, draftContent, setDraftContent, onNext }) {
   const [loading, setLoading] = useState(false);
@@ -17,7 +17,7 @@ function Step2Draft({ selectedTopic, draftContent, setDraftContent, onNext }) {
   const handleGenerateDraft = async () => {
     setLoading(true);
     try {
-      const generated = await mockService.generateDraft(selectedTopic.title);
+      const generated = await gasService.generateDraft(selectedTopic.title);
       setDraftContent(generated);
     } catch (error) {
       console.error(error);

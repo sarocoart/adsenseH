@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { mockService } from '../api/mockService';
+import { gasService } from '../api/gasService';
 
-function Step3Check({ draftContent, onNext }) {
+function Step3Check({ selectedTopic, draftContent, onNext }) {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
 
@@ -12,12 +12,25 @@ function Step3Check({ draftContent, onNext }) {
     }
     setLoading(true);
     try {
-      const checkResult = await mockService.checkSafety(draftContent);
+      const checkResult = await gasService.checkSafety(draftContent);
       setResult(checkResult);
     } catch (error) {
       console.error(error);
       alert('검사에 실패했습니다.');
     } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleFinalPublish = async () => {
+    setLoading(true);
+    try {
+      const title = selectedTopic ? selectedTopic.title : "임시 제목";
+      await gasService.savePost(title, draftContent);
+      onNext();
+    } catch (e) {
+      console.error(e);
+      alert('발행 중 오류가 발생했습니다.');
       setLoading(false);
     }
   };
@@ -61,8 +74,8 @@ function Step3Check({ draftContent, onNext }) {
           </div>
 
           <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '32px' }}>
-            <button className="accent" onClick={onNext} style={{ fontSize: 'var(--font-large)' }}>
-              최종 발행 승인 및 성과 보기
+            <button className="accent" onClick={handleFinalPublish} disabled={loading} style={{ fontSize: 'var(--font-large)' }}>
+              {loading ? '저장 중...' : '최종 발행 승인 및 성과 보기'}
             </button>
           </div>
         </>

@@ -61,6 +61,7 @@ function App() {
         
         {currentStep === 3 && (
           <Step3Check 
+            selectedTopic={selectedTopic}
             draftContent={draftContent}
             onNext={goToNextStep}
           />

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { mockService } from '../api/mockService';
+import { gasService } from '../api/gasService';
 
 function Step4Dashboard() {
   const [data, setData] = useState(null);
@@ -8,7 +8,7 @@ function Step4Dashboard() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const dashboardData = await mockService.getDashboardData();
+        const dashboardData = await gasService.getDashboardData();
         setData(dashboardData);
       } catch (error) {
         console.error(error);

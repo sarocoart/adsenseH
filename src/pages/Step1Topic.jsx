@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { mockService } from '../api/mockService';
+import { gasService } from '../api/gasService';
 
 function Step1Topic({ onTopicSelect }) {
   const [keyword, setKeyword] = useState('');
@@ -13,7 +13,7 @@ function Step1Topic({ onTopicSelect }) {
     }
     setLoading(true);
     try {
-      const results = await mockService.fetchTopics(keyword);
+      const results = await gasService.fetchTopics(keyword);
       setTopics(results);
     } catch (error) {
       console.error(error);
